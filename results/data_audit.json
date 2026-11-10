@@ -1,0 +1,275 @@
+{
+  "rows": 30000,
+  "columns": [
+    "ID",
+    "LIMIT_BAL",
+    "SEX",
+    "EDUCATION",
+    "MARRIAGE",
+    "AGE",
+    "PAY_0",
+    "PAY_2",
+    "PAY_3",
+    "PAY_4",
+    "PAY_5",
+    "PAY_6",
+    "BILL_AMT1",
+    "BILL_AMT2",
+    "BILL_AMT3",
+    "BILL_AMT4",
+    "BILL_AMT5",
+    "BILL_AMT6",
+    "PAY_AMT1",
+    "PAY_AMT2",
+    "PAY_AMT3",
+    "PAY_AMT4",
+    "PAY_AMT5",
+    "PAY_AMT6",
+    "default"
+  ],
+  "id_unique": true,
+  "missing_values": 0,
+  "target_counts": {
+    "0": 23364,
+    "1": 6636
+  },
+  "target_prevalence": 0.2212,
+  "target_mapping": "1 = default payment next month (Oct 2005), 0 = no default",
+  "duplicate_feature_rows": 108,
+  "duplicate_feature_groups": 52,
+  "duplicate_groups_with_conflicting_target": 21,
+  "category_codes": {
+    "SEX": {
+      "1": 11888,
+      "2": 18112
+    },
+    "EDUCATION": {
+      "0": 14,
+      "1": 10585,
+      "2": 14030,
+      "3": 4917,
+      "4": 123,
+      "5": 280,
+      "6": 51
+    },
+    "MARRIAGE": {
+      "0": 54,
+      "1": 13659,
+      "2": 15964,
+      "3": 323
+    },
+    "PAY_0": {
+      "-2": 2759,
+      "-1": 5686,
+      "0": 14737,
+      "1": 3688,
+      "2": 2667,
+      "3": 322,
+      "4": 76,
+      "5": 26,
+      "6": 11,
+      "7": 9,
+      "8": 19
+    },
+    "PAY_2": {
+      "-2": 3782,
+      "-1": 6050,
+      "0": 15730,
+      "1": 28,
+      "2": 3927,
+      "3": 326,
+      "4": 99,
+      "5": 25,
+      "6": 12,
+      "7": 20,
+      "8": 1
+    },
+    "PAY_3": {
+      "-2": 4085,
+      "-1": 5938,
+      "0": 15764,
+      "1": 4,
+      "2": 3819,
+      "3": 240,
+      "4": 76,
+      "5": 21,
+      "6": 23,
+      "7": 27,
+      "8": 3
+    },
+    "PAY_4": {
+      "-2": 4348,
+      "-1": 5687,
+      "0": 16455,
+      "1": 2,
+      "2": 3159,
+      "3": 180,
+      "4": 69,
+      "5": 35,
+      "6": 5,
+      "7": 58,
+      "8": 2
+    },
+    "PAY_5": {
+      "-2": 4546,
+      "-1": 5539,
+      "0": 16947,
+      "2": 2626,
+      "3": 178,
+      "4": 84,
+      "5": 17,
+      "6": 4,
+      "7": 58,
+      "8": 1
+    },
+    "PAY_6": {
+      "-2": 4895,
+      "-1": 5740,
+      "0": 16286,
+      "2": 2766,
+      "3": 184,
+      "4": 49,
+      "5": 13,
+      "6": 19,
+      "7": 46,
+      "8": 2
+    }
+  },
+  "undocumented_codes": {
+    "EDUCATION": 345,
+    "MARRIAGE": 54,
+    "PAY_status_-2_or_0": 120334
+  },
+  "negative_bill_amount_cells": 3932,
+  "negative_payment_amount_cells": 0,
+  "delay_progression_violations": 6209,
+  "ranges": {
+    "LIMIT_BAL": [
+      10000.0,
+      1000000.0
+    ],
+    "EDUCATION": [
+      0.0,
+      6.0
+    ],
+    "MARRIAGE": [
+      0.0,
+      3.0
+    ],
+    "AGE": [
+      21.0,
+      79.0
+    ],
+    "PAY_0": [
+      -2.0,
+      8.0
+    ],
+    "PAY_2": [
+      -2.0,
+      8.0
+    ],
+    "PAY_3": [
+      -2.0,
+      8.0
+    ],
+    "PAY_4": [
+      -2.0,
+      8.0
+    ],
+    "PAY_5": [
+      -2.0,
+      8.0
+    ],
+    "PAY_6": [
+      -2.0,
+      8.0
+    ],
+    "BILL_AMT1": [
+      -165580.0,
+      964511.0
+    ],
+    "BILL_AMT2": [
+      -69777.0,
+      983931.0
+    ],
+    "BILL_AMT3": [
+      -157264.0,
+      1664089.0
+    ],
+    "BILL_AMT4": [
+      -170000.0,
+      891586.0
+    ],
+    "BILL_AMT5": [
+      -81334.0,
+      927171.0
+    ],
+    "BILL_AMT6": [
+      -339603.0,
+      961664.0
+    ],
+    "PAY_AMT1": [
+      0.0,
+      873552.0
+    ],
+    "PAY_AMT2": [
+      0.0,
+      1684259.0
+    ],
+    "PAY_AMT3": [
+      0.0,
+      896040.0
+    ],
+    "PAY_AMT4": [
+      0.0,
+      621000.0
+    ],
+    "PAY_AMT5": [
+      0.0,
+      426529.0
+    ],
+    "PAY_AMT6": [
+      0.0,
+      528666.0
+    ]
+  },
+  "excluded_from_predictors": {
+    "ID": "identifier",
+    "default": "target",
+    "SEX": "kept only for descriptive subgroup audit"
+  },
+  "policy": "All rows kept. Undocumented codes are kept as recorded (not treated as missing). Identical feature vectors are kept but forced into the same partition and CV fold.",
+  "source": {
+    "url": "https://archive.ics.uci.edu/static/public/350/default+of+credit+card+clients.zip",
+    "page": "https://archive.ics.uci.edu/dataset/350/default+of+credit+card+clients",
+    "citation": "Yeh, I. (2009). Default of Credit Card Clients [Dataset]. UCI Machine Learning Repository. https://doi.org/10.24432/C55S3H",
+    "license": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)",
+    "zip_sha256": "56c885f84457f6680f8438f02bfcdac9579323d8a94465ee5f26e32baa727602",
+    "xls_sha256": "30c6be3abd8dcfd3e6096c828bad8c2f011238620f5369220bd60cfc82700933",
+    "original_filename": "default of credit card clients.xls",
+    "prepared_utc": "2026-10-30T03:59:53+00:00"
+  },
+  "splits": {
+    "model_dev": {
+      "rows": 19197,
+      "defaults": 4246,
+      "prevalence": 0.2211803927697036
+    },
+    "policy_val": {
+      "rows": 4805,
+      "defaults": 1064,
+      "prevalence": 0.22143600416233092
+    },
+    "final_test": {
+      "rows": 5998,
+      "defaults": 1326,
+      "prevalence": 0.22107369123041012
+    }
+  },
+  "cv_fold_sizes": {
+    "-1": 10803,
+    "0": 6394,
+    "1": 6399,
+    "2": 6404
+  }
+}

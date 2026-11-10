@@ -1,0 +1,406 @@
+Build a complete, working prototype for my undergraduate academic project:
+
+“Loan Default Predictability Using Interpretable Machine Learning”
+
+Use Impeccable for frontend design and UX. Implementation is authorized: build the application, connect the frontend and backend, prepare the ML workflow, and verify the complete experience.
+
+Read PROJECT_BLUEPRINT.md if available. Apply the requirements below wherever they change the earlier plan.
+
+IMPORTANT ARCHITECTURE CHANGE:
+Replace Streamlit with a separate React frontend and Python FastAPI backend.
+
+The goal is a coherent, demonstrable research application that shows what this project is supposed to become—not just a collection of disconnected charts.
+
+PRODUCT PURPOSE
+
+Users should be able to:
+1. Select or enter a supported credit-card client profile.
+2. Obtain an estimated default probability.
+3. Understand the factors influencing that estimate.
+4. Compare model performance.
+5. Explore valid what-if scenarios.
+6. Inspect explanation reliability and research limitations.
+
+The audience is undergraduate students, academic evaluators, and researchers.
+
+Clearly describe the task as historical credit-card default prediction. Present results as research estimates, not lending approvals or financial advice.
+
+TECHNOLOGY STACK
+
+Frontend:
+- React with TypeScript
+- Vite
+- CSS variables and a small, consistent component system
+- Plotly.js for research charts where useful
+- A consistent lightweight icon library
+
+Backend:
+- Python
+- FastAPI
+- Pydantic for request/response validation
+- Pandas and NumPy
+- Scikit-learn
+- XGBoost
+- SHAP and LIME
+
+Persistence:
+- Local versioned model artifacts
+- CSV/JSON experiment outputs
+- No database required for this prototype
+
+Keep the architecture simple. Use a typed frontend API client and one backend service. Keep model training separate from request handling.
+
+Inspect the existing workspace before creating files. Preserve useful existing work and avoid overwriting unrelated changes.
+
+VISUAL DESIGN
+
+Use Impeccable to create a polished, desktop-first analytical workspace.
+
+Suggested product name:
+CreditLens
+
+Subtitle:
+Interpretable credit-risk research
+
+Visual direction:
+- Light, calm, precise interface
+- Warm neutral page background
+- White content surfaces
+- Dark charcoal-green text
+- Restrained deep teal for primary actions and selection
+- Clear chart labels and readable tables
+- Subtle borders, restrained shadows, modest corner radii
+- One readable sans-serif family
+- Tabular numerals for probabilities and metrics
+
+Suggested starting palette:
+- Background: #F7F8F6
+- Surface: #FFFFFF
+- Sidebar: #EEF2EF
+- Primary text: #172824
+- Secondary text: #52635D
+- Border: #DCE4DF
+- Primary accent: #126B58
+- Contributions increasing the score: #B85A24
+- Contributions decreasing the score: #2866A6
+
+Check contrast during implementation.
+
+Use color together with labels, signs, and direction indicators. Prioritize the actual analysis and explanation over decorative graphics.
+
+APPLICATION STRUCTURE
+
+Create four main routes:
+
+1. Analyze Client
+2. Model Performance
+3. Explainability Lab
+4. Dataset & Methodology
+
+Use a compact left sidebar on desktop and collapsible navigation on smaller screens.
+
+Open directly into Analyze Client. Put background information in Dataset & Methodology.
+
+Keep the selected client and model consistent when moving between relevant views.
+
+PAGE 1 — ANALYZE CLIENT
+
+Page heading:
+“Understand a client’s estimated default risk”
+
+Provide:
+- An example-client selector using de-identified dataset records
+- A model selector with clear model/version information
+- An editable input form using the actual eligible dataset fields
+- A prominent “Analyze client” action
+- Useful validation messages
+
+Group inputs into:
+- Client profile
+- Repayment history
+- Bills & payments
+
+Display monthly history chronologically. Use readable field names, descriptions, and currency units.
+
+Do not invent unsupported inputs such as salary or employment status.
+
+On wide screens:
+- Left column: compact input workspace
+- Right column: larger results and explanation workspace
+
+The result area must show:
+- Estimated positive-class default probability
+- Outcome horizon
+- Experimental risk classification
+- Applied decision threshold
+- Three leading contributing factors
+- Local SHAP waterfall
+- Optional on-demand LIME explanation
+- Export action
+
+Explain what the contribution colors mean. Show the reference output and contribution units.
+
+Before prediction, show an informative empty state. During processing, show a meaningful loading state. If inputs change, mark old results as outdated until recalculation finishes.
+
+WHAT-IF EXPERIENCE
+
+Include “Original profile” and “What-if scenario” views within Analyze Client.
+
+Allow supported financial inputs to be edited while preserving the original profile.
+
+Show:
+- Changed inputs
+- Original probability
+- Scenario probability
+- Difference in percentage points
+- Updated explanation
+- Reset and Apply Changes actions
+
+Validate categories and supported ranges. Flag questionable combinations.
+
+State clearly:
+“Scenario changes show model behavior; they do not establish what would happen in practice.”
+
+PAGE 2 — MODEL PERFORMANCE
+
+Use actual experiment outputs.
+
+Lead with a comparison table showing:
+- Average precision
+- ROC-AUC
+- Precision
+- Recall
+- F1
+- Balanced accuracy
+- Brier score
+
+Include:
+- ROC curves
+- Precision–recall curves
+- Confusion matrices
+- Calibration plots
+- Evaluation sample counts and prevalence
+- Applied thresholds
+- Clear labels distinguishing development and final-test results
+
+Let users inspect individual models.
+
+Do not invent benchmark scores or highlight a model as superior without the corresponding evaluation evidence.
+
+PAGE 3 — EXPLAINABILITY LAB
+
+Provide sections for:
+- Global SHAP contributions
+- Repeated permutation importance
+- Individual SHAP/LIME comparison
+- PDP/ICE for selected features
+- Explanation stability and runtime
+
+Give every chart a short plain-language interpretation.
+
+For the stability pilot:
+- Freeze one predictor and a fixed client cohort.
+- Repeat LIME across several seeds.
+- Include a fixed-configuration TreeSHAP control.
+- Separately measure sensitivity to SHAP reference samples.
+- Report top-five feature overlap and explanation runtime.
+- Display LIME approximation/fidelity information.
+
+Label this as a prototype pilot rather than a completed research benchmark.
+
+Run expensive experiments offline. The page should load saved results rather than silently launch a large experiment.
+
+PAGE 4 — DATASET & METHODOLOGY
+
+Document:
+- Dataset source and attribution
+- Exact prediction task and target mapping
+- Feature definitions and units
+- Eligible and excluded inputs
+- Preprocessing
+- Data partitions and cross-validation
+- Model selection
+- Threshold selection
+- Calibration assessment
+- Explanation configurations
+- Model/data versions
+- Generalization, fairness, and causal limitations
+
+Include a concise architecture diagram.
+
+DATA AND MACHINE LEARNING
+
+Use the official UCI Default of Credit Card Clients dataset.
+
+Retrieve the actual dataset where possible. Record the source, license, acquisition date, checksum, and observed class counts.
+
+Audit:
+- Target orientation
+- Identifiers
+- Missing values
+- Unusual category codes
+- Duplicate records
+- Feature availability at the prediction cutoff
+
+Exclude the target and identifiers from predictors.
+
+Keep the recorded sex field available for descriptive subgroup auditing, but exclude it from the primary predictor. Document that excluding a sensitive field does not remove proxy bias.
+
+Implement:
+- Dummy baseline
+- Logistic Regression
+- Shallow Decision Tree
+- Random Forest
+- XGBoost
+
+Use reproducible stratified partitions:
+- 64% model development
+- 16% policy validation
+- 20% untouched final test
+
+Use shared three-fold cross-validation and a small tuning budget for the prototype.
+
+Fit preprocessing inside training folds. Select models using development results and choose thresholds using policy validation.
+
+Freeze configurations before the final-test evaluation.
+
+Assess probability calibration. Calibration is optional for this prototype, but explain the decision.
+
+EXPLANATION CORRECTNESS
+
+Explanations must describe the exact predictor output displayed.
+
+If calibration wraps the estimator, explaining the underlying estimator alone does not explain the calibrated probability. Use an appropriate explainer for the complete prediction function or clearly distinguish separately labeled analyses.
+
+Verify:
+- Positive-class alignment
+- Feature ordering
+- Original-feature names
+- Output units
+- SHAP reconstruction within a documented tolerance
+
+Use training-only SHAP reference data. Aggregate encoded features appropriately.
+
+For LIME, expose:
+- Original model probability
+- Surrogate approximation
+- Pointwise difference
+- Local fidelity information
+
+Do not present SHAP values, LIME terms, or PDPs as causal explanations.
+
+BACKEND AND API
+
+Create a small documented API covering:
+- Health/readiness
+- Available models and metadata
+- Input schema
+- Example clients
+- Prediction
+- Local explanations
+- Global explanation outputs
+- Performance results
+- Stability-pilot results
+- Methodology metadata
+
+Keep prediction and expensive explanation requests separate so users can see a score before requesting LIME.
+
+Return structured validation errors that the frontend can associate with individual fields.
+
+Include model version, threshold, output units, and relevant provenance in responses.
+
+Prevent stale responses from replacing newer client/model selections. Configure local frontend/backend communication without broadly enabling unnecessary access.
+
+Do not train models during server startup or prediction requests.
+
+DELIVERY AND ENGINEERING
+
+Suggested structure:
+- frontend/
+- backend/
+- ml/
+- artifacts/
+- results/
+- data/
+- docs/
+
+Adapt this to existing project conventions.
+
+Save a versioned inference bundle containing:
+- Fitted preprocessing
+- Estimator
+- Optional calibration
+- Eligible feature schema
+- Threshold
+- Class mapping
+- Release metadata
+
+Cache expensive analyses using keys that include model version and explanation settings.
+
+Do not persist entered client profiles by default.
+
+Provide CSV/JSON downloads and a printable prediction report with the inputs, probability, threshold, model version, and explanation metadata.
+
+Use descriptive example identifiers rather than invented personal identities.
+
+RESPONSIVENESS AND ACCESSIBILITY
+
+Verify desktop and mobile layouts.
+
+Provide:
+- Persistent field labels
+- Keyboard navigation
+- Visible focus
+- Accessible contrast
+- Readable chart text
+- Text summaries for important chart findings
+- Responsive tables
+- Reduced-motion support
+- Complete loading, empty, error, and success states
+
+Use brief functional transitions without delaying access to results.
+
+VERIFICATION
+
+Run meaningful checks for:
+- Disjoint partitions
+- Target/identifier exclusion
+- Validated request schemas
+- Model artifact loading
+- Offline/API prediction agreement
+- Correct class and feature ordering
+- Explanation/output consistency
+- Frontend/backend integration
+
+Launch both services and inspect the rendered application in a browser. Exercise:
+- Loading an example
+- Editing inputs
+- Predicting
+- Switching models
+- Viewing SHAP
+- Requesting LIME
+- Comparing a scenario
+- Downloading a report
+- Handling invalid inputs and backend errors
+
+Fix material layout, startup, and integration defects before finishing.
+
+If dataset acquisition or training is blocked, complete independent application work and show accurate unavailable states. Synthetic fixtures may be used only in explicitly labeled UI-development mode. Never present them as trained-model predictions or measured research results.
+
+FINAL HANDOFF
+
+Deliver:
+1. Working frontend and backend.
+2. Reproducible dataset preparation and training workflow.
+3. Saved model artifacts where practical.
+4. Actual evaluation and explanation outputs.
+5. README with exact installation and startup commands.
+6. Documented API and environment configuration.
+7. Short demonstration script.
+8. Honest verification results and remaining limitations.
+
+Use sensible defaults for routine implementation decisions. Ask only when a missing answer materially blocks progress.
+
+The finished prototype should communicate one clear sequence:
+
+CLIENT PROFILE → ESTIMATED RISK → EXPLANATION → RESEARCH EVIDENCE

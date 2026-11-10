@@ -1,0 +1,158 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-03T18:13:42.479976+00:00",
+  "title": "Design System: CreditLens",
+  "extensions": {
+    "colorMeta": {
+      "accent": {
+        "role": "primary",
+        "displayName": "Deep Teal"
+      },
+      "raises": {
+        "role": "secondary",
+        "displayName": "Raises Estimate"
+      },
+      "lowers": {
+        "role": "secondary",
+        "displayName": "Lowers Estimate"
+      },
+      "background": {
+        "role": "neutral",
+        "displayName": "Warm Neutral"
+      },
+      "rail": {
+        "role": "neutral",
+        "displayName": "Pale Sidebar"
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Probability",
+        "purpose": "Dominant estimated probability; 4rem on mobile."
+      },
+      "headline": {
+        "displayName": "Page Heading",
+        "purpose": "Balanced route heading; 1.9rem on mobile."
+      }
+    },
+    "shadows": [
+      {
+        "name": "mobile-navigation",
+        "value": "8px 0 30px #17282420",
+        "purpose": "Structural separation for the mobile sidebar."
+      }
+    ],
+    "motion": [
+      {
+        "name": "navigation",
+        "value": "transform 180ms ease-out",
+        "purpose": "Mobile rail; only with prefers-reduced-motion: no-preference."
+      },
+      {
+        "name": "button",
+        "value": "background-color 100ms ease-out",
+        "purpose": "Functional hover feedback; only with prefers-reduced-motion: no-preference."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "wide",
+        "value": "1600px",
+        "purpose": "Minimum width; fixed 440px input column."
+      },
+      {
+        "name": "compact-desktop",
+        "value": "1190px",
+        "purpose": "Maximum width; narrow rail and gutters."
+      },
+      {
+        "name": "stacked",
+        "value": "950px",
+        "purpose": "Maximum width; single analytical/evidence column."
+      },
+      {
+        "name": "mobile",
+        "value": "700px",
+        "purpose": "Maximum width; off-canvas navigation and stacked selections."
+      }
+    ],
+    "focus": {
+      "value": "outline: 3px solid #2866A6; outline-offset: 3px"
+    },
+    "layout": {
+      "sidebar": "238px",
+      "topbar": "66px",
+      "maxWidth": "1680px",
+      "bodyMeasure": "78ch"
+    },
+    "charts": {
+      "fontFamily": "Source Sans 3, sans-serif",
+      "defaultHeight": "330px",
+      "localShapHeight": "380px",
+      "defaultColorway": [
+        "#126B58",
+        "#2866A6",
+        "#B85A24",
+        "#77599a"
+      ],
+      "defaultMargin": {
+        "l": 58,
+        "r": 18,
+        "t": 20,
+        "b": 62
+      },
+      "modeBar": false
+    }
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Run the explicit analysis action.",
+      "html": "<button class=\"primary\">Analyze client</button>",
+      "css": ".primary{font:600 16px \"Source Sans 3\",sans-serif;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:9px 14px;border:1px solid var(--accent,#126B58);border-radius:6px;background:var(--accent,#126B58);color:#fff;cursor:pointer}.primary:hover{background:#0d5748}.primary:focus-visible{outline:3px solid #2866A6;outline-offset:3px}.primary:disabled{cursor:wait;opacity:.6}@media(prefers-reduced-motion:no-preference){.primary{transition:background-color 100ms ease-out}}"
+    },
+    {
+      "name": "Research Badge",
+      "kind": "chip",
+      "refersTo": "badge",
+      "description": "Compact explicit research-scope marker.",
+      "html": "<span class=\"badge\">Academic prototype</span>",
+      "css": ".badge{display:inline-flex;align-items:center;width:fit-content;padding:4px 9px;border:1px solid #b8cfc1;border-radius:4px;color:#32644e;background:#f1f6f2;font:600 .78rem \"Source Sans 3\",sans-serif}"
+    },
+    {
+      "name": "Notice",
+      "kind": "card",
+      "refersTo": "notice",
+      "description": "Explain a limitation or evidence scope next to the affected content.",
+      "html": "<div class=\"notice\">Scenario changes show model behavior; they do not establish what would happen in practice.</div>",
+      "css": ".notice{background:#f8f2e7;border:1px solid #dfcfb6;color:#725127;border-radius:6px;padding:12px 15px;font:.9rem/1.5 \"Source Sans 3\",sans-serif;overflow-wrap:anywhere}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Analytical Workspace",
+    "overview": "A calm, precise analytical workspace extracted from the authorized React replacement. Warm neutral ground, white work surfaces, a pale rail and restrained teal keep research evidence central.",
+    "keyCharacteristics": [
+      "Locally bundled Source Sans 3 and tabular numerals",
+      "Labeled orange/blue contribution direction",
+      "Bordered white analytical surfaces",
+      "Explicit version and evidence scope"
+    ],
+    "rules": [
+      {
+        "name": "The Direction Rule",
+        "body": "Contribution color agrees with sign and raises/lowers labels.",
+        "section": "colors"
+      }
+    ],
+    "dos": [
+      "Keep evidence units and provenance adjacent.",
+      "Preserve keyboard focus and responsive table overflow."
+    ],
+    "donts": [
+      "Do not import the legacy dark Streamlit rail or numbered-page scheme.",
+      "Do not imply saved global evidence follows the local model selector."
+    ]
+  }
+}

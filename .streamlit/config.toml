@@ -1,0 +1,33 @@
+# Working Paper theme (see DESIGN.md). Light by design: projected demos and evaluator laptops.
+[theme]
+base = "light"
+primaryColor = "#1E6F6A"
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#F4F6F5"
+textColor = "#1A1D21"
+linkColor = "#1E6F6A"
+borderColor = "#D5DCDA"
+baseRadius = "6px"
+baseFontSize = 16
+headingFontWeights = [700, 700, 600, 600, 600, 600]
+headingFontSizes = ["2.25rem", "1.5rem", "1.2rem", "1.05rem", "1rem", "1rem"]
+dataframeHeaderBackgroundColor = "#F4F6F5"
+showSidebarBorder = false
+chartCategoricalColors = ["#1E6F6A", "#6B7A99", "#B7791F", "#7B4FA0", "#2B6CB0", "#C2410C"]
+
+[theme.sidebar]
+backgroundColor = "#123B3A"
+secondaryBackgroundColor = "#1E5552"
+textColor = "#E6EFED"
+primaryColor = "#9FD3CC"
+borderColor = "#2C5A58"
+linkColor = "#CDE5E1"
+
+[server]
+headless = true
+
+[browser]
+gatherUsageStats = false
+
+[client]
+toolbarMode = "viewer"

@@ -1,0 +1,18 @@
+{
+  "model_version": "credit-default-v1.0",
+  "model": "Random Forest",
+  "shap_units": "probability",
+  "shap_explainer": "TreeExplainer",
+  "shap_feature_perturbation": "interventional",
+  "shap_sample": "500 model-development rows (seed 42), excluding background rows",
+  "background": "200 model-development rows (seed 42)",
+  "shap_reconstruction_max_abs_error": 1.711909380919252e-08,
+  "shap_runtime_s": 97.13017250000848,
+  "permutation": "policy-validation set, average precision, 10 repeats",
+  "permutation_runtime_s": 26.14810550000402,
+  "pdp_rows": "400 model-development rows; grid between 2nd and 98th percentile",
+  "pdp_runtime_s": 4.304943300026935,
+  "packages": {
+    "shap": "0.54.1"
+  }
+}

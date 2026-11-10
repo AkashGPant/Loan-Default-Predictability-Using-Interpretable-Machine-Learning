@@ -1,0 +1,71 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1440px;height:900px;overflow:hidden;font-family:"Source Sans 3",system-ui,sans-serif;color:#1C2433;background:#fff;display:flex;font-variant-numeric:tabular-nums}
+nav{width:248px;background:#22304A;color:#DDE3EE;padding:28px 20px;display:flex;flex-direction:column;gap:6px}
+nav b{font-size:19px;color:#fff;margin-bottom:2px}
+nav small{font-size:13px;color:#9AA7C0;margin-bottom:18px}
+nav a{font-size:16px;padding:8px 10px;border-radius:6px}
+nav a.on{background:#33476B;color:#fff;font-weight:600}
+nav p{margin-top:auto;font-size:13px;line-height:1.4;color:#AEB9CE}
+main{flex:1;padding:24px 40px}
+.flow{display:flex;align-items:center;gap:10px;margin-bottom:22px}
+.box{border:2px solid #C5CCD8;border-radius:6px;padding:8px 14px;font-size:14px;color:#4A5568;background:#fff}
+.box b{display:block;font-size:20px;color:#1C2433}
+.box.dev{border-color:#6B7A99}.box.val{border-color:#B7791F}
+.box.test{border-color:#2F855A;background:#EEF7F1;box-shadow:0 0 0 3px #2F855A33}
+.arrow{color:#8A94A6;font-size:22px}
+.lock{font-size:12px;font-weight:700;letter-spacing:.06em;color:#fff;background:#22304A;padding:4px 8px;border-radius:4px}
+h1{font-size:32px;margin-bottom:4px}
+.sub{font-size:15px;color:#5A6478;margin-bottom:20px}
+.cols{display:grid;grid-template-columns:380px 1fr;gap:32px}
+.card{border:1px solid #DCE1EA;border-radius:8px;padding:18px}
+.card h3{font-size:15px;color:#5A6478;font-weight:600;margin-bottom:10px}
+.sel{border:1px solid #C5CCD8;border-radius:6px;padding:10px;font-size:16px;margin-bottom:14px}
+.row{display:flex;justify-content:space-between;font-size:15px;padding:7px 0;border-bottom:1px solid #EEF1F5}
+.row b{font-weight:600}
+.pct{font-size:60px;font-weight:700;color:#B7461E;line-height:1}
+.meta{font-size:15px;color:#5A6478;margin:8px 0 16px}
+.flag{display:inline-block;font-weight:700;color:#B7461E;border:2px solid #B7461E;padding:4px 10px;border-radius:4px;font-size:15px}
+.bars{margin-top:20px}
+.bar{display:grid;grid-template-columns:230px 1fr 50px;align-items:center;height:28px;font-size:14px}
+.bar div{height:15px;background:#B7461E}
+.bar b{text-align:right}
+.note{font-size:14px;color:#5A6478;margin-top:10px}
+</style></head><body>
+<nav><b>Credit Default XAI</b><small>Registered protocol · v1.0</small>
+<a>Overview</a><a>Data &amp; protocol</a><a class="on">Client prediction</a><a>What-if analysis</a><a>Model comparison</a><a>Global explanations</a><a>Explanation reliability</a><a>Limitations</a>
+<p>Historical credit-card default study. Not for lending decisions.</p></nav>
+<main>
+<div class="flow">
+<div class="box"><b>30,000</b>clients (UCI 350)</div><span class="arrow">→</span>
+<div class="box dev"><b>19,197</b>model development · 3-fold CV</div><span class="arrow">→</span>
+<div class="box val"><b>4,805</b>policy validation · selection</div><span class="arrow">→</span>
+<span class="lock">FROZEN</span><span class="arrow">→</span>
+<div class="box test"><b>5,998</b>final test · evaluated once</div>
+</div>
+<h1>Client prediction</h1>
+<p class="sub">Frozen Random Forest · threshold 28.2% · example drawn from the final-test stage (highlighted above)</p>
+<div class="cols">
+<div class="card"><h3>Inputs</h3><div class="sel">Example 22 · held-out client</div>
+<div class="row"><span>Credit limit</span><b>NT$40,000</b></div>
+<div class="row"><span>Age</span><b>55</b></div>
+<div class="row"><span>Education / marital</span><b>university / married</b></div>
+<div class="row"><span>Repayment, Sep 2005</span><b>1 month late</b></div>
+<div class="row"><span>Repayment, Aug–Apr</span><b>−2 (undocumented)</b></div>
+<div class="row"><span>Payments, Sep–Apr</span><b>NT$0 each</b></div></div>
+<div><div class="pct">62.8%</div><p class="meta">Estimated probability of default next month · recorded outcome: default</p>
+<span class="flag">FLAGGED · above 28.2%</span>
+<div class="bars">
+<div class="bar"><span>AGE = 55</span><div style="width:39%"></div><b>+8.1</b></div>
+<div class="bar"><span>PAY_0 = 1</span><div style="width:25%"></div><b>+5.2</b></div>
+<div class="bar"><span>BILL_AMT1 = −150</span><div style="width:22%"></div><b>+4.6</b></div>
+<div class="bar"><span>PAY_AMT3 = 0</span><div style="width:20%"></div><b>+4.2</b></div>
+<div class="bar"><span>PAY_AMT1 = 0</span><div style="width:18%"></div><b>+3.7</b></div>
+<div class="bar"><span>15 other features</span><div style="width:45%;opacity:.5"></div><b>+9.3</b></div>
+</div>
+<p class="note">SHAP, percentage points; reference 21.6 + 41.2 = 62.8. Associations, not causes.</p></div>
+</div>
+</main></body></html>

@@ -1,0 +1,14 @@
+{
+  "default_model": "XGBoost",
+  "version": "creditlens-v1.1",
+  "exported_utc": "2026-11-03T17:46:51.499782+00:00",
+  "verification_max_metric_difference": {
+    "Dummy (prior)": 0.0,
+    "Logistic Regression": 0.0,
+    "Decision Tree (shallow)": 0.0,
+    "Random Forest": 0.0,
+    "XGBoost": 0.0
+  },
+  "selection_rule": "Highest stored development three-fold CV average precision",
+  "research_note": "v1.0 selected Random Forest on policy validation. v1.1 defaults to XGBoost using stored development CV. Final-test evidence was already available before this interface migration; it is a reproduction, not a new untouched evaluation. Global explanations and stability pilot remain explicitly attributed to v1.0 Random Forest."
+}

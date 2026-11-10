@@ -1,0 +1,194 @@
+{
+  "logistic_intercept": -1.6102264259777643,
+  "logistic_coefficients": [
+    {
+      "column": "EDUCATION_5",
+      "coefficient_per_sd_or_indicator": -1.019880347978784,
+      "original_feature": "EDUCATION",
+      "description": "Education level (recorded code)"
+    },
+    {
+      "column": "MARRIAGE_0",
+      "coefficient_per_sd_or_indicator": -0.7856635892699622,
+      "original_feature": "MARRIAGE",
+      "description": "Marital status (recorded code)"
+    },
+    {
+      "column": "PAY_0",
+      "coefficient_per_sd_or_indicator": 0.6880839534125519,
+      "original_feature": "PAY_0",
+      "description": "Repayment status, Sep 2005"
+    },
+    {
+      "column": "EDUCATION_4",
+      "coefficient_per_sd_or_indicator": -0.6209929534178478,
+      "original_feature": "EDUCATION",
+      "description": "Education level (recorded code)"
+    },
+    {
+      "column": "EDUCATION_1",
+      "coefficient_per_sd_or_indicator": 0.4032856444316732,
+      "original_feature": "EDUCATION",
+      "description": "Education level (recorded code)"
+    },
+    {
+      "column": "BILL_AMT1",
+      "coefficient_per_sd_or_indicator": -0.33463975886428166,
+      "original_feature": "BILL_AMT1",
+      "description": "Bill statement amount, Sep 2005"
+    },
+    {
+      "column": "EDUCATION_0",
+      "coefficient_per_sd_or_indicator": -0.3279424810750591,
+      "original_feature": "EDUCATION",
+      "description": "Education level (recorded code)"
+    },
+    {
+      "column": "EDUCATION_2",
+      "coefficient_per_sd_or_indicator": 0.32024256976070076,
+      "original_feature": "EDUCATION",
+      "description": "Education level (recorded code)"
+    },
+    {
+      "column": "MARRIAGE_2",
+      "coefficient_per_sd_or_indicator": -0.2607483223285669,
+      "original_feature": "MARRIAGE",
+      "description": "Marital status (recorded code)"
+    },
+    {
+      "column": "EDUCATION_3",
+      "coefficient_per_sd_or_indicator": 0.2361953901494828,
+      "original_feature": "EDUCATION",
+      "description": "Education level (recorded code)"
+    },
+    {
+      "column": "PAY_AMT1",
+      "coefficient_per_sd_or_indicator": -0.1912998339199306,
+      "original_feature": "PAY_AMT1",
+      "description": "Amount of previous payment, Sep 2005"
+    },
+    {
+      "column": "PAY_AMT2",
+      "coefficient_per_sd_or_indicator": -0.18973020498062462,
+      "original_feature": "PAY_AMT2",
+      "description": "Amount of previous payment, Aug 2005"
+    },
+    {
+      "column": "EDUCATION_6",
+      "coefficient_per_sd_or_indicator": -0.16080177937549478,
+      "original_feature": "EDUCATION",
+      "description": "Education level (recorded code)"
+    },
+    {
+      "column": "LIMIT_BAL",
+      "coefficient_per_sd_or_indicator": -0.12530064820181994,
+      "original_feature": "LIMIT_BAL",
+      "description": "Credit limit (individual + family/supplementary credit)"
+    },
+    {
+      "column": "BILL_AMT3",
+      "coefficient_per_sd_or_indicator": 0.1168455604178342,
+      "original_feature": "BILL_AMT3",
+      "description": "Bill statement amount, Jul 2005"
+    },
+    {
+      "column": "PAY_3",
+      "coefficient_per_sd_or_indicator": 0.11518299213496042,
+      "original_feature": "PAY_3",
+      "description": "Repayment status, Jul 2005"
+    },
+    {
+      "column": "MARRIAGE_1",
+      "coefficient_per_sd_or_indicator": -0.09928001094402165,
+      "original_feature": "MARRIAGE",
+      "description": "Marital status (recorded code)"
+    },
+    {
+      "column": "PAY_2",
+      "coefficient_per_sd_or_indicator": 0.09582026137833087,
+      "original_feature": "PAY_2",
+      "description": "Repayment status, Aug 2005"
+    },
+    {
+      "column": "BILL_AMT4",
+      "coefficient_per_sd_or_indicator": 0.08734761442832777,
+      "original_feature": "BILL_AMT4",
+      "description": "Bill statement amount, Jun 2005"
+    },
+    {
+      "column": "PAY_AMT4",
+      "coefficient_per_sd_or_indicator": -0.06401383249232216,
+      "original_feature": "PAY_AMT4",
+      "description": "Amount of previous payment, Jun 2005"
+    },
+    {
+      "column": "AGE",
+      "coefficient_per_sd_or_indicator": 0.05319383642208671,
+      "original_feature": "AGE",
+      "description": "Age"
+    },
+    {
+      "column": "BILL_AMT5",
+      "coefficient_per_sd_or_indicator": 0.039096700097719574,
+      "original_feature": "BILL_AMT5",
+      "description": "Bill statement amount, May 2005"
+    },
+    {
+      "column": "PAY_AMT5",
+      "coefficient_per_sd_or_indicator": -0.03862219889162878,
+      "original_feature": "PAY_AMT5",
+      "description": "Amount of previous payment, May 2005"
+    },
+    {
+      "column": "MARRIAGE_3",
+      "coefficient_per_sd_or_indicator": -0.02420203496278045,
+      "original_feature": "MARRIAGE",
+      "description": "Marital status (recorded code)"
+    },
+    {
+      "column": "PAY_4",
+      "coefficient_per_sd_or_indicator": 0.02241012553091917,
+      "original_feature": "PAY_4",
+      "description": "Repayment status, Jun 2005"
+    },
+    {
+      "column": "PAY_AMT6",
+      "coefficient_per_sd_or_indicator": -0.021071398743733805,
+      "original_feature": "PAY_AMT6",
+      "description": "Amount of previous payment, Apr 2005"
+    },
+    {
+      "column": "PAY_5",
+      "coefficient_per_sd_or_indicator": 0.019152230944661442,
+      "original_feature": "PAY_5",
+      "description": "Repayment status, May 2005"
+    },
+    {
+      "column": "PAY_AMT3",
+      "coefficient_per_sd_or_indicator": -0.015128522751903272,
+      "original_feature": "PAY_AMT3",
+      "description": "Amount of previous payment, Jul 2005"
+    },
+    {
+      "column": "BILL_AMT2",
+      "coefficient_per_sd_or_indicator": 0.009122577419959983,
+      "original_feature": "BILL_AMT2",
+      "description": "Bill statement amount, Aug 2005"
+    },
+    {
+      "column": "BILL_AMT6",
+      "coefficient_per_sd_or_indicator": -0.009064156694575486,
+      "original_feature": "BILL_AMT6",
+      "description": "Bill statement amount, Apr 2005"
+    },
+    {
+      "column": "PAY_6",
+      "coefficient_per_sd_or_indicator": -0.00721493686072819,
+      "original_feature": "PAY_6",
+      "description": "Repayment status, Apr 2005"
+    }
+  ],
+  "logistic_note": "Coefficients are log-odds changes per one standard deviation of a numeric input (training-fold scaling) or for a category indicator, holding other inputs fixed. Associations only; collinear history variables share weight.",
+  "tree_rules": "|--- PAY_0 <= 2\n|   |--- PAY_2 <= 2\n|   |   |--- PAY_AMT2 <= 782\n|   |   |   |--- BILL_AMT1 <= 60\n|   |   |   |   |--- PAY_AMT3 <= 124\n|   |   |   |   |   |--- weights: [638, 299] class: 0\n|   |   |   |   |--- PAY_AMT3 >  124\n|   |   |   |   |   |--- weights: [238, 51] class: 0\n|   |   |   |--- BILL_AMT1 >  60\n|   |   |   |   |--- BILL_AMT3 <= 760\n|   |   |   |   |   |--- weights: [1580, 295] class: 0\n|   |   |   |   |--- BILL_AMT3 >  760\n|   |   |   |   |   |--- weights: [385, 165] class: 0\n|   |   |--- PAY_AMT2 >  782\n|   |   |   |--- PAY_4 <= 2\n|   |   |   |   |--- LIMIT_BAL <= 75000\n|   |   |   |   |   |--- weights: [2578, 479] class: 0\n|   |   |   |   |--- LIMIT_BAL >  75000\n|   |   |   |   |   |--- weights: [7645, 770] class: 0\n|   |   |   |--- PAY_4 >  2\n|   |   |   |   |--- PAY_AMT2 <= 2178\n|   |   |   |   |   |--- weights: [82, 62] class: 0\n|   |   |   |   |--- PAY_AMT2 >  2178\n|   |   |   |   |   |--- weights: [350, 104] class: 0\n|   |--- PAY_2 >  2\n|   |   |--- PAY_6 <= 1\n|   |   |   |--- LIMIT_BAL <= 265000\n|   |   |   |   |--- PAY_AMT3 <= 3101\n|   |   |   |   |   |--- weights: [439, 313] class: 0\n|   |   |   |   |--- PAY_AMT3 >  3101\n|   |   |   |   |   |--- weights: [135, 55] class: 0\n|   |   |   |--- LIMIT_BAL >  265000\n|   |   |   |   |--- weights: [85, 15] class: 0\n|   |   |--- PAY_6 >  1\n|   |   |   |--- AGE <= 40\n|   |   |   |   |--- PAY_AMT3 <= 1168\n|   |   |   |   |   |--- weights: [89, 66] class: 0\n|   |   |   |   |--- PAY_AMT3 >  1168\n|   |   |   |   |   |--- weights: [72, 93] class: 1\n|   |   |   |--- AGE >  40\n|   |   |   |   |--- weights: [38, 69] class: 1\n|--- PAY_0 >  2\n|   |--- PAY_3 <= -0\n|   |   |--- weights: [73, 59] class: 0\n|   |--- PAY_3 >  -0\n|   |   |--- PAY_6 <= 1\n|   |   |   |--- EDUCATION_1 <= 0\n|   |   |   |   |--- AGE <= 50\n|   |   |   |   |   |--- weights: [246, 520] class: 1\n|   |   |   |   |--- AGE >  50\n|   |   |   |   |   |--- weights: [48, 56] class: 1\n|   |   |   |--- EDUCATION_1 >  0\n|   |   |   |   |--- weights: [50, 181] class: 1\n|   |   |--- PAY_6 >  1\n|   |   |   |--- PAY_AMT3 <= 4400\n|   |   |   |   |--- PAY_5 <= 2\n|   |   |   |   |   |--- weights: [99, 416] class: 1\n|   |   |   |   |--- PAY_5 >  2\n|   |   |   |   |   |--- weights: [40, 93] class: 1\n|   |   |   |--- PAY_AMT3 >  4400\n|   |   |   |   |--- weights: [41, 85] class: 1\n",
+  "tree_note": "Leaf weights are training-sample class counts [no default, default]."
+}

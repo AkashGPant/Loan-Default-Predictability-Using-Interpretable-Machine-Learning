@@ -1,0 +1,122 @@
+{
+  "label": "Prototype stability pilot (development cohort from policy validation); not a research benchmark",
+  "model_version": "credit-default-v1.0",
+  "model": "Random Forest",
+  "shap_units": "probability",
+  "cohort": "30 policy-validation clients evenly spaced over predicted score",
+  "protocol": "- Cohort: 30 policy-validation clients, evenly spaced over the selected model's score range.\n- LIME: 10 seeds x 2,000 perturbations per client; budget check with 5,000 on 10 of those clients.\n- TreeSHAP control: the identical explainer configuration repeated 10 times (tests determinism only).\n- SHAP reference sensitivity: 5 different 200-row training backgrounds (a separate question from seeds).\n- Metric: top-k Jaccard overlap of features ranked by |attribution|, k = 3, 5 (primary), 10,\n  averaged over all run pairs WITHIN each client first, then summarised across clients\n  (bootstrap 95% CI over clients). Ties are broken by schema order.",
+  "top5_jaccard": {
+    "lime_2000_x10_seeds": {
+      "mean": 0.5363991769547325,
+      "median": 0.492063492063492,
+      "min": 0.3196649029982363,
+      "ci95_over_clients": [
+        0.4835917107583774,
+        0.5933057025279246
+      ],
+      "clients": 30
+    },
+    "lime_5000_x10_seeds": {
+      "mean": 0.6933333333333332,
+      "median": 0.711111111111111,
+      "min": 0.5015873015873016,
+      "ci95_over_clients": [
+        0.6309920634920634,
+        0.7466825396825395
+      ],
+      "clients": 10
+    },
+    "lime_2000_same_clients_as_5000": {
+      "mean": 0.5196031746031745,
+      "median": 0.5052910052910051,
+      "min": 0.41137566137566123,
+      "ci95_over_clients": [
+        0.4744867724867724,
+        0.5735257936507936
+      ],
+      "clients": 10
+    },
+    "treeshap_identical_config_x10": {
+      "mean": 1.0,
+      "median": 1.0,
+      "min": 1.0,
+      "ci95_over_clients": [
+        1.0,
+        1.0
+      ],
+      "clients": 30
+    },
+    "shap_5_backgrounds": {
+      "mean": 0.8207936507936507,
+      "median": 0.8,
+      "min": 0.5809523809523809,
+      "ci95_over_clients": [
+        0.7847301587301586,
+        0.8542936507936508
+      ],
+      "clients": 30
+    },
+    "lime_seed0_vs_treeshap": {
+      "mean": 0.4595238095238095,
+      "median": 0.42857142857142855,
+      "min": 0.25,
+      "ci95_over_clients": [
+        0.4007738095238095,
+        0.5182539682539682
+      ],
+      "clients": 30
+    }
+  },
+  "top3_jaccard": {
+    "lime_2000": 0.6796296296296298,
+    "treeshap_repeat": 1.0,
+    "shap_background": 0.8516666666666666
+  },
+  "top10_jaccard": {
+    "lime_2000": 0.5018055401388735,
+    "treeshap_repeat": 1.0,
+    "shap_background": 0.851142191142191
+  },
+  "sign_agreement_top5": {
+    "lime_2000": 0.9972240802675586,
+    "shap_backgrounds": 1.0
+  },
+  "shap_background_max_abs_change_median": 0.010120723764485431,
+  "shap_clients_with_near_zero_5th_feature": 0,
+  "lime_fidelity": {
+    "2000": {
+      "median_abs_model_minus_surrogate": 0.057167696016628085,
+      "median_local_r2": 0.15268197139372885
+    },
+    "5000": {
+      "median_abs_model_minus_surrogate": 0.04611021469624835,
+      "median_local_r2": 0.13752972616749432
+    }
+  },
+  "runtime_s": {
+    "lime_2000": {
+      "median": 0.3105078999942634,
+      "p95": 0.44543787998700285,
+      "runs": 300
+    },
+    "lime_5000": {
+      "median": 0.3872319499932928,
+      "p95": 0.5455148800014284,
+      "runs": 100
+    },
+    "treeshap_per_client": {
+      "median": 0.275932799995644,
+      "p95": 0.640842359987437,
+      "runs": 300,
+      "note": "explainer built once; timings include the first (cold) call"
+    },
+    "shap_new_background_per_client": {
+      "median": 0.2962786033332426
+    }
+  },
+  "machine": {
+    "processor": "Intel64 Family 6 Model 170 Stepping 4, GenuineIntel",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.14.5"
+  }
+}
